@@ -8,7 +8,7 @@ Before building the extension, ensure you have:
 
 - **Node.js** 18+ installed
 - **npm** (comes with Node.js)
-- **VS Code** 1.103.0+ for testing
+- **VS Code** 1.74.0+ for testing
 - **Git** for version control
 
 ## 🚀 Quick Start

@@ -10,7 +10,7 @@
     "url": "https://github.com/SamiurRahmanMukul/code-whisperer-extension"
   },
   "engines": {
-    "vscode": "^1.103.0"
+    "vscode": "^1.74.0"
   },
   "categories": [
     "Other",
@@ -124,7 +124,7 @@
     "typescript": "^5.9.2"
   },
   "devDependencies": {
-    "@types/vscode": "^1.103.0",
+    "@types/vscode": "^1.74.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
     "@typescript-eslint/eslint-plugin": "^8.42.0",

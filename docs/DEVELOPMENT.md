@@ -37,7 +37,7 @@ graph TD
 ### Prerequisites
 
 - Node.js 18+
-- VS Code 1.103.0+
+- VS Code 1.74.0+
 - TypeScript 5.9+
 
 ### Setup

@@ -118,7 +118,7 @@ code --uninstall-extension code-whisperer
 
 ## 📊 System Requirements
 
-- **VS Code**: 1.103.0 or higher
+- **VS Code**: 1.74.0 or higher
 - **Node.js**: 18+ (for development only)
 - **Operating System**: Windows, macOS, or Linux
 - **Languages**: TypeScript, JavaScript, TSX, JSX
