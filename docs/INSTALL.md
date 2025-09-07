@@ -49,7 +49,7 @@
 
    - Go to Extensions view (`Ctrl+Shift+X`)
    - Search for "Code Whisperer"
-   - Should show as installed
+   - Should show as installed with the Code Whisperer logo
 
 2. **Test Commands**:
 

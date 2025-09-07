@@ -1,5 +1,9 @@
 # 📚 Code Whisperer Documentation
 
+<p align="center">
+  <img src="../assets/logo.png" alt="Code Whisperer Logo" width="96" height="96">
+</p>
+
 Welcome to the comprehensive documentation for Code Whisperer - the VS Code extension that helps teams learn from their own codebase patterns.
 
 ## 📖 Documentation Index

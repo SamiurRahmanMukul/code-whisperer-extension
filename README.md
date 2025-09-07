@@ -1,5 +1,9 @@
 # 🤖 Code Whisperer - Silent Knowledge Sharing
 
+<p align="center">
+  <img src="assets/logo.png" alt="Code Whisperer Logo" width="128" height="128">
+</p>
+
 **Help developers learn best practices from their own team's codebase** by detecting coding patterns and suggesting consistent alternatives directly in VS Code.
 
 ## 🎯 What It Does
