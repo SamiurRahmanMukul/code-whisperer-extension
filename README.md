@@ -1,9 +1,5 @@
 # 🤖 Code Whisperer - Silent Knowledge Sharing
 
-<p align="center">
-  <img src="assets/logo.png" alt="Code Whisperer Logo" width="128" height="128">
-</p>
-
 **Help developers learn best practices from their own team's codebase** by detecting coding patterns and suggesting consistent alternatives directly in VS Code.
 
 ## 🎯 What It Does
@@ -15,6 +11,7 @@ Code Whisperer analyzes your team's codebase to understand common patterns and s
 - **🔍 Pattern Detection**: Automatically scans your codebase to identify common imports, functions, and coding styles
 - **💡 Smart Suggestions**: Real-time suggestions when you use less common patterns
 - **📊 Knowledge Base**: Visual dashboard showing your team's most used patterns
+- **🎛️ Activity Bar Interface**: Dedicated sidebar with control panel, preferences, and suggestions
 - **🔄 Team Sync**: Export/import pattern knowledge to share across team members
 - **⚙️ Configurable**: Adjust suggestion sensitivity and scanning behavior
 
@@ -30,8 +27,9 @@ Code Whisperer analyzes your team's codebase to understand common patterns and s
 ### First Use
 
 1. **Open a workspace** with TypeScript/JavaScript files
-2. **Wait for auto-scan** (or run `Ctrl+Shift+P` → "Code Whisperer: Rescan Project")
-3. **Start coding** - suggestions will appear as you type!
+2. **Click the brain icon** in the Activity Bar to open Code Whisperer sidebar
+3. **Use the Control Panel** to scan your project and configure settings
+4. **Start coding** - suggestions will appear as you type!
 
 ## 📖 How It Works
 
@@ -95,14 +93,33 @@ Configure via VS Code Settings (`Ctrl+,`):
 - **`autoScan`**: Automatically scan workspace on startup
 - **`scanDepth`**: Maximum directory depth to scan
 
-## 📊 Knowledge Base Dashboard
+## 🎛️ Activity Bar Interface
 
-The sidebar panel shows:
+Click the **🧠 brain icon** in the Activity Bar to access:
 
-- **📈 Statistics**: Files scanned, patterns found
+### Control Panel
+
+- **📊 Live Statistics**: Files scanned, patterns found
+- **⚙️ Quick Settings**: Toggle features, adjust thresholds
+- **🔧 Actions**: Rescan, export/import patterns
+
+### Knowledge Base
+
 - **📦 Top Imports**: Most used import patterns
 - **🔧 Top Functions**: Most called functions
 - **🎨 Code Styles**: Common coding patterns
+
+### Recent Suggestions
+
+- **💡 Suggestion History**: View recent pattern suggestions
+- **📈 Confidence Levels**: See suggestion accuracy
+- **🎯 Quick Apply**: Apply suggestions directly from the tree
+
+### Preferences
+
+- **⚙️ Extension Settings**: Enable/disable features
+- **🎚️ Thresholds**: Adjust suggestion sensitivity
+- **📁 Scan Options**: Configure scanning behavior
 
 ## 🤝 Team Collaboration
 

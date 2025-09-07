@@ -57,6 +57,18 @@
         "command": "codeWhisperer.toggleSuggestions",
         "title": "Toggle Suggestions",
         "category": "Code Whisperer"
+      },
+      {
+        "command": "codeWhisperer.refreshSuggestions",
+        "title": "Refresh Suggestions",
+        "category": "Code Whisperer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeWhisperer.clearSuggestions",
+        "title": "Clear Suggestions",
+        "category": "Code Whisperer",
+        "icon": "$(clear-all)"
       }
     ],
     "configuration": {
@@ -89,12 +101,30 @@
       }
     },
     "views": {
-      "explorer": [
+      "codeWhisperer": [
+        {
+          "id": "codeWhisperer.controlPanel",
+          "name": "Control Panel",
+          "when": "workspaceFolderCount > 0",
+          "icon": "$(dashboard)"
+        },
         {
           "id": "codeWhisperer.knowledgeBaseView",
-          "name": "Code Whisperer",
+          "name": "Knowledge Base",
+          "when": "workspaceFolderCount > 0",
+          "icon": "$(database)"
+        },
+        {
+          "id": "codeWhisperer.suggestions",
+          "name": "Recent Suggestions",
           "when": "workspaceFolderCount > 0",
           "icon": "$(lightbulb)"
+        },
+        {
+          "id": "codeWhisperer.preferences",
+          "name": "Preferences",
+          "when": "workspaceFolderCount > 0",
+          "icon": "$(gear)"
         }
       ]
     },
@@ -103,7 +133,21 @@
         {
           "id": "codeWhisperer",
           "title": "Code Whisperer",
-          "icon": "$(lightbulb)"
+          "icon": "$(brain)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeWhisperer.refreshSuggestions",
+          "when": "view == codeWhisperer.suggestions",
+          "group": "navigation"
+        },
+        {
+          "command": "codeWhisperer.clearSuggestions",
+          "when": "view == codeWhisperer.suggestions",
+          "group": "navigation"
         }
       ]
     }

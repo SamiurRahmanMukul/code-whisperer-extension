@@ -1,9 +1,11 @@
 import * as vscode from "vscode";
+import { ControlPanelWebviewProvider } from "./controlPanelWebview";
 import { KnowledgeBaseManager } from "./knowledgeBase";
 import { KnowledgeBaseWebviewProvider } from "./knowledgeBaseWebview";
 import { PatternCollector } from "./patternCollector";
 import { PatternDetector } from "./patternDetector";
 import { HoverProvider, InlineCompletionProvider, SuggestionProvider } from "./suggestionProvider";
+import { PreferencesTreeProvider, SuggestionsTreeProvider } from "./suggestionsTreeProvider";
 import { ExtensionConfig, ScanOptions } from "./types";
 
 let kbManager: KnowledgeBaseManager;
@@ -13,6 +15,9 @@ let suggestionProvider: SuggestionProvider;
 let inlineCompletionProvider: InlineCompletionProvider;
 let hoverProvider: HoverProvider;
 let knowledgeBaseWebviewProvider: KnowledgeBaseWebviewProvider;
+let controlPanelWebviewProvider: ControlPanelWebviewProvider;
+let suggestionsTreeProvider: SuggestionsTreeProvider;
+let preferencesTreeProvider: PreferencesTreeProvider;
 
 export async function activate(context: vscode.ExtensionContext) {
   console.log("Code Whisperer extension is now active!");
@@ -40,6 +45,9 @@ export async function activate(context: vscode.ExtensionContext) {
   inlineCompletionProvider = new InlineCompletionProvider();
   hoverProvider = new HoverProvider();
   knowledgeBaseWebviewProvider = new KnowledgeBaseWebviewProvider(context.extensionUri, kbManager);
+  controlPanelWebviewProvider = new ControlPanelWebviewProvider(context.extensionUri, kbManager);
+  suggestionsTreeProvider = new SuggestionsTreeProvider();
+  preferencesTreeProvider = new PreferencesTreeProvider();
 
   // Register providers
   const supportedLanguages = ["typescript", "javascript", "typescriptreact", "javascriptreact"];
@@ -50,7 +58,10 @@ export async function activate(context: vscode.ExtensionContext) {
     }),
     vscode.languages.registerInlineCompletionItemProvider(supportedLanguages, inlineCompletionProvider),
     vscode.languages.registerHoverProvider(supportedLanguages, hoverProvider),
-    vscode.window.registerWebviewViewProvider(KnowledgeBaseWebviewProvider.viewType, knowledgeBaseWebviewProvider)
+    vscode.window.registerWebviewViewProvider("codeWhisperer.knowledgeBaseView", knowledgeBaseWebviewProvider),
+    vscode.window.registerWebviewViewProvider("codeWhisperer.controlPanel", controlPanelWebviewProvider),
+    vscode.window.registerTreeDataProvider("codeWhisperer.suggestions", suggestionsTreeProvider),
+    vscode.window.registerTreeDataProvider("codeWhisperer.preferences", preferencesTreeProvider)
   );
 
   // Register commands
@@ -158,7 +169,67 @@ function registerCommands(context: vscode.ExtensionContext) {
     vscode.window.showInformationMessage(`${suggestion.type} suggestions disabled for this session`);
   });
 
-  context.subscriptions.push(rescanCommand, showKBCommand, exportCommand, importCommand, toggleCommand, applySuggestionCommand, ignoreSuggestionCommand, disableSuggestionTypeCommand);
+  // Apply suggestion from tree view
+  const applySuggestionFromTreeCommand = vscode.commands.registerCommand("codeWhisperer.applySuggestionFromTree", async (suggestion) => {
+    vscode.window.showInformationMessage(`Applied suggestion: ${suggestion.current} → ${suggestion.suggested}`);
+  });
+
+  // Edit preference command
+  const editPreferenceCommand = vscode.commands.registerCommand("codeWhisperer.editPreference", async (key: string, displayName: string, type: string, currentValue: any) => {
+    let newValue: any;
+
+    if (type === "boolean") {
+      const options = ["true", "false"];
+      const selected = await vscode.window.showQuickPick(options, {
+        placeHolder: `Select value for ${displayName}`,
+      });
+      if (selected !== undefined) {
+        newValue = selected === "true";
+      }
+    } else if (type === "number") {
+      const input = await vscode.window.showInputBox({
+        prompt: `Enter value for ${displayName}`,
+        value: String(currentValue),
+        validateInput: (value) => {
+          const num = parseFloat(value);
+          if (isNaN(num)) {
+            return "Please enter a valid number";
+          }
+          if (key === "suggestionThreshold" && (num < 0.1 || num > 1)) {
+            return "Suggestion threshold must be between 0.1 and 1.0";
+          }
+          if (key === "scanDepth" && (num < 1 || num > 10)) {
+            return "Scan depth must be between 1 and 10";
+          }
+          return null;
+        },
+      });
+      if (input !== undefined) {
+        newValue = parseFloat(input);
+      }
+    }
+
+    if (newValue !== undefined) {
+      const config = vscode.workspace.getConfiguration("codeWhisperer");
+      await config.update(key, newValue, vscode.ConfigurationTarget.Workspace);
+      preferencesTreeProvider.refresh();
+      controlPanelWebviewProvider.refresh();
+      vscode.window.showInformationMessage(`Updated ${displayName} to ${newValue}`);
+    }
+  });
+
+  // Refresh suggestions command
+  const refreshSuggestionsCommand = vscode.commands.registerCommand("codeWhisperer.refreshSuggestions", () => {
+    suggestionsTreeProvider.refresh();
+  });
+
+  // Clear suggestions command
+  const clearSuggestionsCommand = vscode.commands.registerCommand("codeWhisperer.clearSuggestions", () => {
+    suggestionsTreeProvider.clearSuggestions();
+    vscode.window.showInformationMessage("Suggestions cleared");
+  });
+
+  context.subscriptions.push(rescanCommand, showKBCommand, exportCommand, importCommand, toggleCommand, applySuggestionCommand, ignoreSuggestionCommand, disableSuggestionTypeCommand, applySuggestionFromTreeCommand, editPreferenceCommand, refreshSuggestionsCommand, clearSuggestionsCommand);
 }
 
 function setupEventListeners(context: vscode.ExtensionContext) {
@@ -213,6 +284,7 @@ function updateProviders(document: vscode.TextDocument, suggestions: any[]) {
   suggestionProvider.updateSuggestions(document, suggestions);
   inlineCompletionProvider.updateSuggestions(document, suggestions);
   hoverProvider.updateSuggestions(document, suggestions);
+  suggestionsTreeProvider.updateSuggestions(suggestions);
 }
 
 function getConfiguration(): ExtensionConfig {
