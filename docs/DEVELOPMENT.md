@@ -44,8 +44,8 @@ graph TD
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/code-whisperer.git
-cd code-whisperer
+git clone https://github.com/SamiurRahmanMukul/code-whisperer-extension.git
+cd code-whisperer-extension
 
 # Install dependencies
 npm install

@@ -24,8 +24,8 @@ node build.js
 
 ```bash
 # Clone and build
-git clone <repo-url>
-cd code-whisperer
+git clone https://github.com/SamiurRahmanMukul/code-whisperer-extension.git
+cd code-whisperer-extension
 npm run build
 ```
 

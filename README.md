@@ -189,8 +189,8 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ## 🙋‍♂️ Support
 
-- **Issues**: [GitHub Issues](https://github.com/your-org/code-whisperer/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-org/code-whisperer/discussions)
+- **Issues**: [GitHub Issues](https://github.com/SamiurRahmanMukul/code-whisperer-extension/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/SamiurRahmanMukul/code-whisperer-extension/discussions)
 - **Email**: <support@code-whisperer.dev>
 
 ---

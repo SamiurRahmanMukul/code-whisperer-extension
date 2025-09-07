@@ -3,10 +3,10 @@
   "displayName": "Code Whisperer - Silent Knowledge Sharing",
   "description": "Learn best practices from your team's codebase with intelligent pattern detection and suggestions",
   "version": "0.0.1",
-  "publisher": "code-whisperer",
+  "publisher": "SamiurRahmanMukul",
   "repository": {
     "type": "git",
-    "url": "https://github.com/your-org/code-whisperer"
+    "url": "https://github.com/SamiurRahmanMukul/code-whisperer-extension"
   },
   "engines": {
     "vscode": "^1.103.0"

@@ -17,8 +17,8 @@ Before building the extension, ensure you have:
 
 ```bash
 # Clone the repository
-git clone <your-repo-url>
-cd code-whisperer
+git clone https://github.com/SamiurRahmanMukul/code-whisperer-extension.git
+cd code-whisperer-extension
 
 # Install dependencies
 npm install
