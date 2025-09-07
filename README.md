@@ -1,71 +1,188 @@
-# code-whisperer README
+# 🤖 Code Whisperer - Silent Knowledge Sharing
 
-This is the README for your extension "code-whisperer". After writing up a brief description, we recommend including the following sections.
+**Help developers learn best practices from their own team's codebase** by detecting coding patterns and suggesting consistent alternatives directly in VS Code.
 
-## Features
+## 🎯 What It Does
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+Code Whisperer analyzes your team's codebase to understand common patterns and suggests improvements when you deviate from established practices. It's like having a senior developer looking over your shoulder, but without the interruption!
 
-For example if there is an image subfolder under your extension project workspace:
+### Key Features
 
-\!\[feature X\]\(images/feature-x.png\)
+- **🔍 Pattern Detection**: Automatically scans your codebase to identify common imports, functions, and coding styles
+- **💡 Smart Suggestions**: Real-time suggestions when you use less common patterns
+- **📊 Knowledge Base**: Visual dashboard showing your team's most used patterns
+- **🔄 Team Sync**: Export/import pattern knowledge to share across team members
+- **⚙️ Configurable**: Adjust suggestion sensitivity and scanning behavior
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## 🚀 Getting Started
 
-## Requirements
+### Installation
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+1. Open VS Code
+2. Go to Extensions (Ctrl+Shift+X)
+3. Search for "Code Whisperer"
+4. Click Install
 
-## Extension Settings
+### First Use
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. **Open a workspace** with TypeScript/JavaScript files
+2. **Wait for auto-scan** (or run `Ctrl+Shift+P` → "Code Whisperer: Rescan Project")
+3. **Start coding** - suggestions will appear as you type!
 
-For example:
+## 📖 How It Works
 
-This extension contributes the following settings:
+### Pattern Collection
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+Code Whisperer scans your codebase and builds a knowledge base of:
 
-## Known Issues
+- **Import patterns** (e.g., `axiosInstance` vs `fetch`)
+- **Function usage** (custom hooks, utilities)
+- **Code styles** (error handling, async patterns)
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+### Real-time Suggestions
 
-## Release Notes
+While you code, the extension:
 
-Users appreciate release notes as you update your extension.
+1. Analyzes what you're typing
+2. Compares against team patterns
+3. Shows suggestions via:
+   - 💡 **Lightbulb quick fixes**
+   - 👻 **Inline ghost text**
+   - 🎯 **Hover information**
 
-### 1.0.0
+### Example Suggestions
 
-Initial release of ...
+```typescript
+// You type:
+fetch('/api/users')
 
-### 1.0.1
+// Code Whisperer suggests:
+💡 Use axiosInstance (85% team preference)
+// Reason: This repo mostly uses axiosInstance for API calls (used 32 vs 5 times)
+```
 
-Fixed issue #.
+## 🎮 Commands
 
-### 1.1.0
+Access via Command Palette (`Ctrl+Shift+P`):
 
-Added features X, Y, and Z.
+- **`Code Whisperer: Rescan Project`** - Rebuild pattern knowledge base
+- **`Code Whisperer: Show Knowledge Base`** - View team patterns dashboard
+- **`Code Whisperer: Export Team Patterns`** - Save patterns to share with team
+- **`Code Whisperer: Import Team Patterns`** - Load shared team patterns
+- **`Code Whisperer: Toggle Suggestions`** - Enable/disable suggestions
+
+## ⚙️ Configuration
+
+Configure via VS Code Settings (`Ctrl+,`):
+
+```json
+{
+  "codeWhisperer.enabled": true,
+  "codeWhisperer.suggestionThreshold": 0.7,
+  "codeWhisperer.autoScan": true,
+  "codeWhisperer.scanDepth": 5
+}
+```
+
+### Settings Explained
+
+- **`enabled`**: Turn suggestions on/off
+- **`suggestionThreshold`**: Confidence level needed to show suggestions (0.1-1.0)
+- **`autoScan`**: Automatically scan workspace on startup
+- **`scanDepth`**: Maximum directory depth to scan
+
+## 📊 Knowledge Base Dashboard
+
+The sidebar panel shows:
+
+- **📈 Statistics**: Files scanned, patterns found
+- **📦 Top Imports**: Most used import patterns
+- **🔧 Top Functions**: Most called functions
+- **🎨 Code Styles**: Common coding patterns
+
+## 🤝 Team Collaboration
+
+### Sharing Patterns
+
+1. **Export**: `Code Whisperer: Export Team Patterns`
+2. **Commit**: Add `team-patterns.json` to your repo
+3. **Import**: Team members run `Code Whisperer: Import Team Patterns`
+
+### Best Practices
+
+- **Regular scans**: Run after major refactors
+- **Team sync**: Share patterns monthly
+- **Threshold tuning**: Adjust based on team preferences
+- **Ignore patterns**: Use "Don't show again" for false positives
+
+## 🛠️ Supported Languages
+
+- TypeScript (`.ts`, `.tsx`)
+- JavaScript (`.js`, `.jsx`)
+
+## 🎯 Use Cases
+
+### For Junior Developers
+
+- Learn team conventions automatically
+- Discover preferred libraries and patterns
+- Reduce code review feedback cycles
+
+### For Senior Developers
+
+- Enforce consistency without manual reviews
+- Share knowledge passively
+- Onboard new team members faster
+
+### For Teams
+
+- Maintain consistent codebases
+- Reduce pattern drift over time
+- Document implicit knowledge
+
+## 🔧 Troubleshooting
+
+### No Suggestions Appearing?
+
+1. Check if extension is enabled: `Code Whisperer: Toggle Suggestions`
+2. Lower suggestion threshold in settings
+3. Ensure you're working in a supported file type
+4. Run `Code Whisperer: Rescan Project`
+
+### Performance Issues?
+
+1. Reduce `scanDepth` in settings
+2. Add exclusion patterns for large directories
+3. Disable `autoScan` for very large projects
+
+### Incorrect Suggestions?
+
+1. Use "Don't show again" for persistent false positives
+2. Adjust `suggestionThreshold` to be more selective
+3. Re-scan after major codebase changes
+
+## 📈 Roadmap
+
+- **🎯 Multi-language support** (Python, Java, etc.)
+- **🤖 AI-powered explanations** for pattern preferences
+- **📋 Team consensus mode** for marking preferred patterns
+- **🔄 Cross-repo learning** for organization-wide patterns
+- **📱 Project type awareness** (frontend vs backend patterns)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+
+## 📄 License
+
+MIT License - see [LICENSE](LICENSE) file for details.
+
+## 🙋‍♂️ Support
+
+- **Issues**: [GitHub Issues](https://github.com/your-org/code-whisperer/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/code-whisperer/discussions)
+- **Email**: <support@code-whisperer.dev>
 
 ---
 
-## Following extension guidelines
-
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
-
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+**Made with ❤️ for better code collaboration**

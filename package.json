@@ -1,23 +1,110 @@
 {
   "name": "code-whisperer",
-  "displayName": "code-whisperer",
-  "description": "",
+  "displayName": "Code Whisperer - Silent Knowledge Sharing",
+  "description": "Learn best practices from your team's codebase with intelligent pattern detection and suggestions",
   "version": "0.0.1",
+  "publisher": "code-whisperer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/code-whisperer"
+  },
   "engines": {
     "vscode": "^1.103.0"
   },
   "categories": [
-    "Other"
+    "Other",
+    "Machine Learning",
+    "Linters"
   ],
-  "activationEvents": [],
+  "keywords": [
+    "patterns",
+    "best-practices",
+    "team-knowledge",
+    "code-analysis",
+    "suggestions"
+  ],
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact"
+  ],
   "main": "./out/extension.js",
   "contributes": {
     "commands": [
       {
-        "command": "code-whisperer.helloWorld",
-        "title": "Hello World"
+        "command": "codeWhisperer.rescanProject",
+        "title": "Rescan Project",
+        "category": "Code Whisperer"
+      },
+      {
+        "command": "codeWhisperer.showKnowledgeBase",
+        "title": "Show Knowledge Base",
+        "category": "Code Whisperer"
+      },
+      {
+        "command": "codeWhisperer.exportTeamPatterns",
+        "title": "Export Team Patterns",
+        "category": "Code Whisperer"
+      },
+      {
+        "command": "codeWhisperer.importTeamPatterns",
+        "title": "Import Team Patterns",
+        "category": "Code Whisperer"
+      },
+      {
+        "command": "codeWhisperer.toggleSuggestions",
+        "title": "Toggle Suggestions",
+        "category": "Code Whisperer"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Code Whisperer",
+      "properties": {
+        "codeWhisperer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Code Whisperer suggestions"
+        },
+        "codeWhisperer.suggestionThreshold": {
+          "type": "number",
+          "default": 0.7,
+          "minimum": 0.1,
+          "maximum": 1,
+          "description": "Minimum confidence threshold for showing suggestions (0.1 - 1.0)"
+        },
+        "codeWhisperer.autoScan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan workspace on startup"
+        },
+        "codeWhisperer.scanDepth": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Maximum directory depth to scan"
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "codeWhisperer.knowledgeBaseView",
+          "name": "Code Whisperer",
+          "when": "workspaceFolderCount > 0"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeWhisperer",
+          "title": "Code Whisperer",
+          "icon": "$(lightbulb)"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -27,6 +114,9 @@
     "lint": "eslint src",
     "test": "vscode-test"
   },
+  "dependencies": {
+    "typescript": "^5.9.2"
+  },
   "devDependencies": {
     "@types/vscode": "^1.103.0",
     "@types/mocha": "^10.0.10",
@@ -34,7 +124,6 @@
     "@typescript-eslint/eslint-plugin": "^8.42.0",
     "@typescript-eslint/parser": "^8.42.0",
     "eslint": "^9.34.0",
-    "typescript": "^5.9.2",
     "@vscode/test-cli": "^0.0.11",
     "@vscode/test-electron": "^2.5.2"
   }
