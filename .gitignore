@@ -3,3 +3,5 @@ dist
 node_modules
 .vscode-test/
 *.vsix
+.vscode/code-whisperer-kb.json
+example-project/.vscode/code-whisperer-kb.json
