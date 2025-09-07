@@ -92,7 +92,8 @@
         {
           "id": "codeWhisperer.knowledgeBaseView",
           "name": "Code Whisperer",
-          "when": "workspaceFolderCount > 0"
+          "when": "workspaceFolderCount > 0",
+          "icon": "$(lightbulb)"
         }
       ]
     },
@@ -112,7 +113,11 @@
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
     "lint": "eslint src",
-    "test": "vscode-test"
+    "test": "vscode-test",
+    "build": "node build.js",
+    "build:clean": "npm run build -- --clean",
+    "build:fast": "npm run build -- --skip-tests",
+    "package": "vsce package --allow-star-activation"
   },
   "dependencies": {
     "typescript": "^5.9.2"

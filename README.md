@@ -169,9 +169,19 @@ The sidebar panel shows:
 - **🔄 Cross-repo learning** for organization-wide patterns
 - **📱 Project type awareness** (frontend vs backend patterns)
 
+## 📚 Documentation
+
+For detailed information, see our comprehensive documentation:
+
+- **[📖 Complete Documentation](docs/)** - All guides and references
+- **[🔨 Build Instructions](docs/BUILD.md)** - Detailed build process
+- **[⚡ Quick Start](docs/QUICK_START.md)** - Get building in minutes
+- **[📦 Installation Guide](docs/INSTALL.md)** - How to install and use
+- **[🛠️ Development Guide](docs/DEVELOPMENT.md)** - Architecture and contributing
+
 ## 🤝 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+We welcome contributions! Please see our [Development Guide](docs/DEVELOPMENT.md) for details.
 
 ## 📄 License
 
@@ -185,4 +195,4 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 ---
 
-**Made with ❤️ for better code collaboration**
+Made with ❤️ for better code collaboration

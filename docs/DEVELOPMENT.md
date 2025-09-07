@@ -81,7 +81,7 @@ Use the `example-project/` directory to test functionality:
 npm test
 ```
 
-### Integration Tests
+### Integration Testing
 
 ```bash
 npm run test:integration
@@ -328,7 +328,7 @@ vsce publish
 
 ## 🧪 Testing Strategy
 
-### Unit Tests
+### Unit Testing
 
 - Test individual components in isolation
 - Mock VS Code API dependencies
@@ -340,7 +340,7 @@ vsce publish
 - Use VS Code extension test framework
 - Test with real workspace scenarios
 
-### Manual Testing
+### Manual Testing Strategy
 
 - Test in Extension Development Host
 - Verify UI interactions
