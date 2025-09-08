@@ -129,7 +129,6 @@ If you encounter issues:
 
 1. **Check the logs**: VS Code Developer Tools (`Help > Toggle Developer Tools`)
 2. **File an issue**: [GitHub Issues](https://github.com/SamiurRahmanMukul/code-whisperer-extension/issues)
-3. **Community**: [GitHub Discussions](https://github.com/SamiurRahmanMukul/code-whisperer-extension/discussions)
 
 ---
 
